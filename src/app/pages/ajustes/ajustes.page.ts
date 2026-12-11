@@ -1,7 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SettingsService } from '../../services/settings.service';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonListHeader, IonItem, IonLabel, IonToggle, IonButtons, IonBackButton } from '@ionic/angular';
+import { 
+  IonContent, IonHeader, IonTitle, IonToolbar, 
+  IonList, IonListHeader, IonItem, IonLabel, 
+  IonToggle, IonButtons, IonBackButton 
+} from '@ionic/angular';
 
 @Component({
   selector: 'app-ajustes',
@@ -15,12 +19,21 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonListHeader, Io
     IonList, IonListHeader, IonItem, IonLabel, IonToggle  
   ]
 })
-export class AjustesPage {
+export class AjustesPage implements OnInit {
+
+  // Variable local para el estado del toggle
+  isDarkModeActive: boolean = false;
 
   constructor(public settingsService: SettingsService) { }
+
+  ngOnInit() {
+    // Sincronizamos el estado inicial con el servicio
+    this.isDarkModeActive = this.settingsService.isDarkMode();
+  }
 
   onToggleChange(event: any) {
     const isChecked = event.detail.checked;
     this.settingsService.setDarkMode(isChecked);
+    this.isDarkModeActive = isChecked;
   }
 }

@@ -1,2 +1,32 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/* --- CORRECCIÓN GLOBAL PARA CLARO / OSCURO --- */
+
+/* Modo Claro por defecto */
+body {
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+}
+
+/* Modo Oscuro cuando el servicio añade la clase .dark */
+body.dark {
+  --ion-background-color: #121212;
+  --ion-text-color: #ffffff;
+  --ion-card-background: #1e1e1e;
+  --ion-item-background: #1e1e1e;
+}
+
+/* Forzar el fondo de las tarjetas de Pokémon y elementos de lista */
+ion-card {
+  background-color: var(--ion-card-background) !important;
+  color: var(--ion-text-color) !important;
+}
+
+ion-item {
+  --background: var(--ion-item-background) !important;
+  color: var(--ion-text-color) !important;
+}
+
+ion-content {
+  --background: var(--ion-background-color) !important;
+}
